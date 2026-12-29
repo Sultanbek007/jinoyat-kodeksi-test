@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JK Umumiy qism (1–96-moddalar)</title>
+    <style>
+        /* =========================================================
+           1. THEME VARIABLES (DARK DEFAULT + LIGHT MODE)
+           ========================================================= */
+        :root {
+            --bg: #0b1120;
+            --bg-elevated: #111827;
+            --card: #161f33;
+            --card-hover: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #273449;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-soft: rgba(99, 102, 241, 0.16);
+            --primary-text: #a5b4fc;
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.15);
+            --success-text: #6ee7b7;
+            --danger: #f43f5e;
+            --danger-soft: rgba(244, 63, 94, 0.15);
+            --danger-text: #fda4af;
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.15);
+            --warning-text: #fcd34d;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --radius-sm: 12px;
+        }
+
+        html[data-theme="light"] {
+            --bg: #f1f5f9;
+            --bg-elevated: #ffffff;
+            --card: #ffffff;
+            --card-hover: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: rgba(79, 70, 229, 0.1);
+            --primary-text: #4338ca;
+            --success: #059669;
+            --success-soft: rgba(5, 150, 105, 0.12);
+            --success-text: #065f46;
+            --danger: #e11d48;
+            --danger-soft: rgba(225, 29, 72, 0.1);
+            --danger-text: #9f1239;
+            --warning: #d97706;
+            --warning-soft: rgba(217, 119, 6, 0.12);
+            --warning-text: #92400e;
+            --shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+        }
+
+        /* =========================================================
+           2. RESET & BASE LAYOUT
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        button, input, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            touch-action: manipulation;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           3. HEADER
+           ========================================================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+        }
+
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .theme-btn {
+            min-width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================================
+           4. MAIN CONTAINER & SCREENS
+           ========================================================= */
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px 16px 40px;
+        }
+
+        .screen {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        /* =========================================================
+           5. START SCREEN ELEMENTS
+           ========================================================= */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .hero-stat {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .hero-stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .hero-stat-lbl {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-track.neutral {
+            background: var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #34d399;
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.primary {
+            background: var(--primary);
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .field-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .available-pill {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-text);
+        }
+
+        .input, .select {
+            width: 100%;
+            min-height: 48px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .input:focus, .select:focus {
+            border-color: var(--primary);
+        }
+
+        .count-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .count-btn {
+            min-height: 46px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border);
+            background: var(--bg-elevated);
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.15s ease;
+        }
+
+        .count-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary-text);
+        }
+
+        .count-btn:active {
+            transform: scale(0.96);
+        }
+
+        .toggles-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .toggle-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .toggle-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .switch {
+            position: relative;
+            width: 52px;
+            height: 30px;
+            border-radius: 999px;
+            background: var(--border);
+            flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+
+        .switch.on {
+            background: var(--primary);
+        }
+
+        .switch-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .switch.on .switch-knob {
+            transform: translateX(22px);
+        }
+
+        /* =========================================================
+           6. BUTTONS
+           ========================================================= */
+        .btn {
+            width: 100%;
+            min-height: 52px;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger-soft {
+            background: var(--danger-soft);
+            border: 1.5px solid var(--danger);
+            color: var(--danger-text);
+        }
+
+        .btn-sky {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .btn-sm {
+            width: auto;
+            min-height: 44px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           7. PROGRESS MAP (1–96)
+           ========================================================= */
+        .map-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .map-title {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dot.green { background: var(--success); }
+        .dot.red { background: var(--danger); }
+        .dot.gray { background: var(--border); }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 520px) {
+            .article-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        .art-tile {
+            min-height: 44px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease;
+        }
+
+        .art-tile.correct {
+            background: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        .art-tile.wrong {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .art-tile:active {
+            transform: scale(0.94);
+        }
+
+        /* =========================================================
+           8. QUIZ SCREEN
+           ========================================================= */
+        .quiz-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .counter-pill {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--primary-text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--warning-soft);
+            color: var(--warning-text);
+            font-size: 13px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-pill.urgent {
+            background: var(--danger-soft);
+            color: var(--danger-text);
+        }
+
+        .question-chapter {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            min-height: 56px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-soft);
+        }
+
+        .option-btn.correct .opt-letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+        }
+
+        .option-btn.wrong .opt-letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .option-btn.dimmed {
+            opacity: 0.52;
+        }
+
+        .explanation-box {
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .explanation-box.correct {
+            background: var(--success-soft);
+            border-color: var(--success);
+        }
+
+        .explanation-box.wrong {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+        }
+
+        .exp-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .explanation-box.correct .exp-icon { background: var(--success); }
+        .explanation-box.wrong .exp-icon { background: var(--danger); }
+
+        .exp-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .exp-text {
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        /* =========================================================
+           9. RESULT SCREEN
+           ========================================================= */
+        .result-center {
+            text-align: center;
+        }
+
+        .result-emoji {
+            font-size: 46px;
+            margin-bottom: 6px;
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .result-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 8px;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .stat-val.primary { color: var(--primary-text); }
+        .stat-val.success { color: var(--success); }
+        .stat-val.danger { color: var(--danger); }
+
+        .stat-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .result-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* =========================================================
+           10. TOAST
+           ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 50;
+            max-width: calc(100% - 32px);
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <button type="button" id="brandHomeBtn" class="brand" aria-label="Bosh sahifaga qaytish">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                        <path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">JK Umumiy qism (1–96-moddalar)</div>
+                    <div class="brand-sub">O'zR Jinoyat kodeksi • I–XVIII boblar</div>
+                </div>
+            </button>
+            <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Rejimni almashtirish" title="Yorug'/Qorong'i rejim">
+                <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                </svg>
+                <svg id="moonIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- START SCREEN -->
+        <section id="startScreen" class="screen">
+            <div class="card hero">
+                <div class="hero-top">
+                    <div>
+                        <span class="hero-badge">1994-yil • Umumiy qism</span>
+                        <h1>1–96-moddalar bo'yicha to'liq test</h1>
+                    </div>
+                    <div class="hero-stat">
+                        <div id="heroMasteredNum" class="hero-stat-num">0/96</div>
+                        <div class="hero-stat-lbl">o'zlashtirildi</div>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="heroProgressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="field-group">
+                    <label for="studentNameInput" class="field-label">Ism va familiya (ixtiyoriy)</label>
+                    <input type="text" id="studentNameInput" class="input" placeholder="Masalan: Sardor Karimov">
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label-row">
+                        <label for="rangeSelect" class="field-label">Bob / moddalar oralig'i</label>
+                        <span id="availableText" class="available-pill">Mavjud: 96 ta</span>
+                    </div>
+                    <select id="rangeSelect" class="select">
+                        <option value="all">Barchasi (1–96)</option>
+                        <option value="1-13">I–II boblar (1–13)</option>
+                        <option value="14-25">III–V boblar (14–25)</option>
+                        <option value="26-36">VI–VII boblar (26–36)</option>
+                        <option value="37-54">VIII–X boblar (37–54)</option>
+                        <option value="55-69">XI–XII boblar (55–69)</option>
+                        <option value="70-79">XIII–XIV boblar (70–79)</option>
+                        <option value="80-96">XV–XVIII boblar (80–96)</option>
+                        <option value="mistakes">Faqat xatolarim (0)</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">Savollar soni</div>
+                    <div class="count-grid" id="countGrid">
+                        <button type="button" class="count-btn" data-count="10">10</button>
+                        <button type="button" class="count-btn active" data-count="20">20</button>
+                        <button type="button" class="count-btn" data-count="30">30</button>
+                        <button type="button" class="count-btn" data-count="50">50</button>
+                        <button type="button" class="count-btn" data-count="all">Barchasi</button>
+                    </div>
+                </div>
+
+                <div class="toggles-box">
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-title">30 soniyalik taymer</div>
+                            <div class="toggle-sub">Har bir savol uchun vaqt nazorati</div>
+                        </div>
+                        <button type="button" id="timerSwitch" class="switch on" role="switch" aria-checked="true">
+                            <span class="switch-knob"></span>
+                        </button>
+                    </div>
+                    <div class="toggle-row">
+                        <div>
+                            <div class="toggle-title">Savollarni aralashtirish</div>
+                            <div class="toggle-sub">O'chirsangiz moddalar ketma-ket keladi</div>
+                        </div>
+                        <button type="button" id="shuffleSwitch" class="switch on" role="switch" aria-checked="true">
+                            <span class="switch-knob"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="startQuizBtn" class="btn btn-primary">
+                <span>Boshlash</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" id="openMapBtn" class="btn btn-secondary">
+                <span>1–96 Progress xaritasi</span>
+            </button>
+        </section>
+
+        <!-- PROGRESS MAP SCREEN -->
+        <section id="mapScreen" class="screen hidden">
+            <div class="map-header">
+                <div class="map-title">1–96 Progress xaritasi</div>
+                <button type="button" id="closeMapBtn" class="btn btn-secondary btn-sm">Orqaga</button>
+            </div>
+            <div class="legend">
+                <span class="legend-item"><span class="dot green"></span>To'g'ri (<span id="mapCorrectCount">0</span>)</span>
+                <span class="legend-item"><span class="dot red"></span>Xato (<span id="mapWrongCount">0</span>)</span>
+                <span class="legend-item"><span class="dot gray"></span>Yechilmagan (<span id="mapEmptyCount">96</span>)</span>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted);">Istalgan modda raqamini bosib, darhol o'sha moddaning savolini yechishingiz mumkin.</p>
+            <div id="articleGrid" class="article-grid"></div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" class="screen hidden">
+            <div class="quiz-topbar">
+                <div class="quiz-meta">
+                    <button type="button" id="quizHomeBtn" class="btn btn-secondary btn-sm">← Bosh sahifa</button>
+                    <span id="questionCounter" class="counter-pill">1 / 20</span>
+                    <span id="articleBadge" class="badge">1-modda • I bob • Nazariy</span>
+                </div>
+                <div id="timerBadge" class="timer-pill">
+                    <span>⏱</span>
+                    <span id="timerText">30s</span>
+                </div>
+            </div>
+
+            <div class="progress-track neutral">
+                <div id="quizProgressFill" class="progress-fill primary"></div>
+            </div>
+
+            <div class="card">
+                <div id="questionChapter" class="question-chapter">I bob</div>
+                <div id="questionText" class="question-text">Savol matni</div>
+            </div>
+
+            <div id="optionsContainer" class="options-list"></div>
+
+            <div id="explanationBox" class="explanation-box hidden">
+                <div id="expIcon" class="exp-icon">✓</div>
+                <div>
+                    <div id="expTitle" class="exp-title">To'g'ri javob!</div>
+                    <div id="expText" class="exp-text"></div>
+                </div>
+            </div>
+
+            <button type="button" id="nextQuestionBtn" class="btn btn-primary hidden">Keyingi savol</button>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="screen hidden">
+            <div class="card result-center">
+                <div id="resultEmoji" class="result-emoji">🏆</div>
+                <div id="resultTitle" class="result-title">A'lo natija!</div>
+                <div id="resultSubtitle" class="result-sub"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div id="resPercent" class="stat-val primary">0%</div>
+                        <div class="stat-lbl">Foiz</div>
+                    </div>
+                    <div class="stat-box">
+                        <div id="resCorrect" class="stat-val success">0</div>
+                        <div class="stat-lbl">To'g'ri</div>
+                    </div>
+                    <div class="stat-box">
+                        <div id="resWrong" class="stat-val danger">0</div>
+                        <div class="stat-lbl">Xato</div>
+                    </div>
+                </div>
+
+                <div class="result-meta">
+                    <span id="resName">Talaba: Foydalanuvchi</span>
+                    <span id="resTime">Vaqt: 00:00</span>
+                </div>
+            </div>
+
+            <button type="button" id="copyResultBtn" class="btn btn-sky">Natijani nusxalash (Telegram)</button>
+            <button type="button" id="shareResultBtn" class="btn btn-success">Ulashish</button>
+            <button type="button" id="retryWrongBtn" class="btn btn-danger hidden">Xatolarni qayta ishlash</button>
+            <button type="button" id="resultHomeBtn" class="btn btn-secondary">Bosh sahifaga qaytish</button>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">Nusxalandi!</div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================
+            // 1. QUESTION BANK (1–96-moddalar: EXACTLY 96 UNIQUE ITEMS)
+            // =========================================================
+            var QUESTIONS = [
+                { article: 1, chapter: "I bob", type: "Nazariy", question: "O'zbekiston Respublikasining Jinoyat kodeksi qaysi hujjatlarga asoslanadi?", options: ["Faqat Jinoyat-protsessual kodeksiga", "Konstitutsiya va xalqaro huquqning umume'tirof etilgan normalariga", "Faqat Oliy sud Plenumi qarorlariga", "Ma'muriy javobgarlik kodeksiga"], correct: 1, explanation: "1-modda: O'zR Jinoyat kodeksi O'zR Konstitutsiyasiga va xalqaro huquqning umume'tirof etilgan normalariga asoslanadi." },
+                { article: 2, chapter: "I bob", type: "Nazariy", question: "Jinoyat kodeksining asosiy vazifalariga quyidagilardan qaysi biri KIRMAYDI?", options: ["Shaxsni, uning huquq va erkinliklarini qo'riqlash", "Tinchlik va xavfsizlikni ta'minlash", "Fuqarolarga tadbirkorlik litsenziyasi berish", "Jinoyatlarning oldini olish"], correct: 2, explanation: "2-modda: shaxs, mulk, davlat, tinchlik va xavfsizlikni qo'riqlash hamda jinoyatlarning oldini olish vazifalari belgilangan." },
+                { article: 3, chapter: "I bob", type: "Nazariy", question: "Jinoyat kodeksining 3-moddasida nechta prinsip sanab o'tilgan?", options: ["5 ta", "6 ta", "7 ta", "8 ta"], correct: 2, explanation: "3-modda: 7 ta prinsip — qonuniylik, tenglik, demokratizm, insonparvarlik, odillik, ayb uchun javobgarlik va javobgarlikning muqarrarligi." },
+                { article: 4, chapter: "I bob", type: "Kazus", question: "Sud hukmi chiqmasdan turib fuqaro OAVda jinoyatchi deb e'lon qilindi. Qaysi prinsip buzildi?", options: ["Insonparvarlik", "Qonuniylik", "Demokratizm", "Tenglik"], correct: 1, explanation: "4-modda (Qonuniylik): hech kim sud hukmi bo'lmay turib jinoyat sodir qilishda aybli deb topilishi mumkin emas." },
+                { article: 5, chapter: "I bob", type: "Nazariy", question: "Jinoyat sodir etgan shaxslar jinsi, irqi, millati, tili va dinidan qat'i nazar qonun oldida tengdirlar. Bu qaysi prinsip?", options: ["Fuqarolarning qonun oldida tengligi", "Demokratizm", "Odillik", "Qonuniylik"], correct: 0, explanation: "5-modda: fuqarolarning qonun oldida tengligi prinsipi." },
+                { article: 6, chapter: "I bob", type: "Nazariy", question: "Jamoatchilikning jinoyatchini axloqan tuzatishda qatnashishi qaysi prinsipga asoslanadi?", options: ["Odillik", "Demokratizm", "Insonparvarlik", "Javobgarlikning muqarrarligi"], correct: 1, explanation: "6-modda (Demokratizm): jamoat birlashmalari va fuqarolarning o'zini o'zi boshqarish organlari tarbiyaviy ishlarda qatnashishi mumkin." },
+                { article: 7, chapter: "I bob", type: "Nazariy", question: "Jazo jismoniy azob berish yoki inson qadr-qimmatini kamsitish maqsadini ko'zlamasligi qaysi prinsipdir?", options: ["Insonparvarlik", "Tenglik", "Ayb uchun javobgarlik", "Qonuniylik"], correct: 0, explanation: "7-modda (Insonparvarlik): jazo jismoniy azob berish yoki inson qadr-qimmatini kamsitish maqsadini ko'zlamaydi." },
+                { article: 8, chapter: "I bob", type: "Kazus", question: "Bir jinoyat uchun jazosini o'tab bo'lgan shaxsni aynan o'sha jinoyat uchun qayta sudlamoqchi bo'lishdi. Qaysi prinsip buziladi?", options: ["Qonuniylik", "Odillik", "Demokratizm", "Tenglik"], correct: 1, explanation: "8-modda 2-qism (Odillik): hech kim aynan bitta jinoyat uchun ikki marta javobgarlikka tortilishi mumkin emas." },
+                { article: 9, chapter: "I bob", type: "Nazariy", question: "Shaxs qonunda belgilangan tartibda aybi isbotlangan ijtimoiy xavfli qilmishlari uchungina javobgar bo'ladi. Bu qaysi prinsip?", options: ["Ayb uchun javobgarlik", "Odillik", "Qonuniylik", "Demokratizm"], correct: 0, explanation: "9-modda: ayb uchun javobgarlik prinsipi." },
+                { article: 10, chapter: "I bob", type: "Nazariy", question: "Qilmishida jinoyat tarkibi borligi aniqlangan har bir shaxs javobgarlikka tortilishi shartligi qaysi prinsipdir?", options: ["Qonuniylik", "Javobgarlikning muqarrarligi", "Tenglik", "Odillik"], correct: 1, explanation: "10-modda: javobgarlikning muqarrarligi prinsipi." },
+                { article: 11, chapter: "II bob", type: "Kazus", question: "Chet elda boshlangan jinoyatning oqibati O'zbekiston hududida yuz berdi. Jinoyat qayerda sodir etilgan deb topiladi?", options: ["Chet el davlatida", "O'zbekiston hududida", "Xalqaro sudda", "BMT qaroriga ko'ra"], correct: 1, explanation: "11-modda 2-qism: jinoiy oqibat O'zbekiston hududida yuz bergan bo'lsa, jinoyat O'zbekiston hududida sodir etilgan hisoblanadi." },
+                { article: 12, chapter: "II bob", type: "Nazariy", question: "O'zR fuqarosi chet elda jinoyat sodir etib, o'sha yerda jazosini o'tab kelgan bo'lsa, O'zbekistonda qayta tortiladimi?", options: ["Ha, albatta", "Yo'q, agar o'sha davlatda hukm chiqarilib jazo o'talgan bo'lsa", "Faqat jarima to'laydi", "Faqat og'ir jinoyatlarda tortiladi"], correct: 1, explanation: "12-modda: chet elda jazoga tortilgan bo'lsa, O'zR JK bo'yicha qayta javobgarlikka tortilmaydi." },
+                { article: 13, chapter: "II bob", type: "Kazus", question: "Jazoni kuchaytiruvchi yangi qonun oldin sodir etilgan jinoyatga nisbatan qo'llaniladimi?", options: ["Ha", "Yo'q, orqaga qaytish kuchiga ega emas", "Faqat sud qarori bilan", "Tergovchi roziligi bilan"], correct: 1, explanation: "13-modda 3-qism: jazoni kuchaytiradigan yoki shaxs ahvolini yomonlashtiradigan qonun orqaga qaytish kuchiga ega emas." },
+                { article: 14, chapter: "III bob", type: "Nazariy", question: "Kodeksda taqiqlangan, aybli ijtimoiy xavfli qilmish jazo qo'llash tahdidi bilan sodir etilsa, nima deb ataladi?", options: ["Ma'muriy huquqbuzarlik", "Intizomiy nojo'ya ish", "Jinoyat", "Fuqarolik delikti"], correct: 2, explanation: "14-modda: Kodeks bilan taqiqlangan, aybli ijtimoiy xavfli qilmish jinoyat deb topiladi." },
+                { article: 15, chapter: "III bob", type: "Kazus", question: "Qasddan sodir etilib, qonunda 7 yil ozodlikdan mahrum qilish nazarda tutilgan jinoyat qaysi toifaga kiradi?", options: ["Ijtimoiy xavfi katta bo'lmagan", "Uncha og'ir bo'lmagan", "Og'ir jinoyat", "O'ta og'ir jinoyat"], correct: 2, explanation: "15-modda 4-qism: qasddan sodir etilib 5 yildan ortiq, lekin 10 yildan ko'p bo'lmagan ozodlikdan mahrum qilish nazarda tutilgan jinoyat og'ir jinoyatdir." },
+                { article: 16, chapter: "III bob", type: "Nazariy", question: "Jinoiy javobgarlikning asosi nima?", options: ["Gumonlanuvchining iqrori", "Jinoyat tarkibining barcha alomatlari mavjud qilmishni sodir etish", "Jabrlanuvchining arizasi", "Prokuror sanktsiyasi"], correct: 1, explanation: "16-modda 2-qism: jinoyat tarkibining barcha alomatlari mavjud qilmishni sodir etish javobgarlik uchun asosdir." },
+                { article: 17, chapter: "IV bob", type: "Kazus", question: "15 yoshli o'smir o'g'rilik (169-modda) sodir etdi. U jinoiy javobgarlikka tortiladimi?", options: ["Yo'q, 16 yoshga to'lmagan", "Ha, 14 yoshdan o'g'rilik uchun javobgarlik bor", "Faqat ota-onasi to'laydi", "Faqat 18 yoshda tortiladi"], correct: 1, explanation: "17-modda 2-qism: 14 yoshga to'lgan shaxslar o'g'rilik (169-modda) uchun javobgarlikka tortiladilar." },
+                { article: 18, chapter: "IV bob", type: "Nazariy", question: "Ruhiy kasalligi tufayli o'z harakatlarining ahamiyatini anglay olmagan shaxs kim deb topiladi?", options: ["Aqli raso", "Aqli noraso", "Voyaga yetmagan", "Cheklangan mas'ul"], correct: 1, explanation: "18-modda 2-qism: ruhiy kasalligi tufayli o'z harakatini anglay olmagan yoki boshqara olmagan shaxs aqli norasodir." },
+                { article: 19, chapter: "IV bob", type: "Kazus", question: "Spirtli ichimlik ta'sirida jinoyat sodir etgan shaxs «mast edim» deb ozod qilishni so'radi. Natija qanday bo'ladi?", options: ["Ozod qilinadi", "Javobgarlikdan ozod qilinmaydi", "Faqat jarima beriladi", "Jazo yarmiga kamayadi"], correct: 1, explanation: "19-modda: mastlik holatida jinoyat sodir etgan shaxs javobgarlikdan ozod qilinmaydi." },
+                { article: 20, chapter: "V bob", type: "Nazariy", question: "Aybning qonunda belgilangan asosiy shakllari qaysilar?", options: ["To'g'ri va egri", "Qasd va ehtiyotsizlik", "Beparvolik va o'z-o'ziga ishonish", "Tasodif va qasd"], correct: 1, explanation: "20-modda: qasd va ehtiyotsizlik aybning shakllaridir." },
+                { article: 21, chapter: "V bob", type: "Kazus", question: "Shaxs oqibat yuz berishini istamagan, biroq unga ko'zi yetgan holda ongli ravishda yo'l qo'ygan. Bu nima?", options: ["To'g'ri qasd", "Egri qasd", "Beparvolik", "O'z-o'ziga ishonish"], correct: 1, explanation: "21-modda 4-qism: oqibatlarga ko'zi yetib, ularning yuz berishiga ongli ravishda yo'l qo'yish — egri qasd." },
+                { article: 22, chapter: "V bob", type: "Kazus", question: "Haydovchi tezlikni oshirib, «tajribam ko'p, urib yubormayman» deb asossiz umid qildi. Bu aybning qaysi turi?", options: ["To'g'ri qasd", "Egri qasd", "O'z-o'ziga ishonish", "Beparvolik"], correct: 2, explanation: "22-modda 2-qism: oqibatlarga ko'zi yetib, ularning oldini olishga asossiz umid qilish — o'z-o'ziga ishonish." },
+                { article: 23, chapter: "V bob", type: "Nazariy", question: "Shaxs o'z qilmishining oqibatlariga ko'zi yetmagan va yetishi ham mumkin bo'lmagan bo'lsa, u qanday javobgar bo'ladi?", options: ["Ehtiyotsizlik uchun", "Umuman javobgar bo'lmaydi (aybsiz zarar)", "Jarima to'laydi", "Shartli hukm beriladi"], correct: 1, explanation: "23-modda: aybsiz holda zarar yetkazilganda javobgarlik kelib chiqmaydi." },
+                { article: 24, chapter: "V bob", type: "Nazariy", question: "Jinoyat qasddan sodir etilib, ehtiyotsizlikdan og'irroq oqibat keltirib chiqarsa, u nima deb ataladi?", options: ["Aralash aybli jinoyat", "Egri qasd", "Takroriy jinoyat", "Ehtiyotsizlik"], correct: 0, explanation: "24-modda: bunday jinoyat murakkab (aralash) aybli jinoyat deb topiladi." },
+                { article: 25, chapter: "V bob", type: "Kazus", question: "O'g'ri uy eshigini buzib kirdi, ammo signalizatsiya chalingani uchun hech narsa olmay qochdi. Bu nima?", options: ["Tayyorgarlik", "Jinoyatga suiqasd", "Tamom bo'lgan jinoyat", "Ixtiyoriy qaytish"], correct: 1, explanation: "25-modda 2-qism: qasddan boshlangan harakat shaxsga bog'liq bo'lmagan holda oxiriga yetmasa — suiqasd." },
+                { article: 26, chapter: "VI bob", type: "Nazariy", question: "Jinoyat sodir etishdan ixtiyoriy qaytish qanday oqibatga olib keladi?", options: ["Jazoni yarmiga kamaytiradi", "Javobgarlikni istisno qiladi", "Jarimaga almashtiriladi", "Ta'sir qilmaydi"], correct: 1, explanation: "26-modda 2-qism: ixtiyoriy qaytish ushbu jinoyat uchun jinoiy javobgarlikni istisno qiladi." },
+                { article: 27, chapter: "VII bob", type: "Nazariy", question: "Ikki yoki undan ortiq shaxsning qasddan jinoyat sodir etishda birgalashib qatnashishi nima?", options: ["Jinoyatlar majmui", "Ishtirokchilik", "Retsidiv", "Takroriylik"], correct: 1, explanation: "27-modda: bunday birgalashib qatnashish jinoyatda ishtirokchilik deb topiladi." },
+                { article: 28, chapter: "VII bob", type: "Kazus", question: "Shaxs jinoyat qurolini yetkazib berdi va to'siqlarni yo'qotdi. U kim?", options: ["Bajaruvchi", "Tashkilotchi", "Dalolatchi", "Yordamchi"], correct: 3, explanation: "28-modda 5-qism: qurol/vosita berish va to'siqni yo'qotish orqali ko'maklashgan shaxs — yordamchi." },
+                { article: 29, chapter: "VII bob", type: "Nazariy", question: "Oldindan til biriktirmay, til biriktirib, uyushgan guruh va jinoiy uyushma nima?", options: ["Ishtirokchilik shakllari", "Retsidiv turlari", "Ayb shakllari", "Jazo turlari"], correct: 0, explanation: "29-modda: ishtirokchilikning 4 ta shakli belgilangan." },
+                { article: 30, chapter: "VII bob", type: "Nazariy", question: "Ishtirokchilarning javobgarligi nimaga asoslanadi?", options: ["Faqat bajaruvchi so'ziga", "Har birining ishtirok etish xususiyati va darajasiga", "Teng ravishda bir xil jazo", "Yoshiga"], correct: 1, explanation: "30-modda: har bir ishtirokchi o'z qilmishi xususiyati va darajasiga qarab javobgar bo'ladi." },
+                { article: 31, chapter: "VII bob", type: "Kazus", question: "Akasi ukasi sodir etgan jinoyat haqida xabar bermadi. U javobgarlikka tortiladimi?", options: ["Ha", "Yo'q, yaqin qarindoshlar javobgarlikka tortilmaydi", "Faqat og'ir jinoyatda", "Faqat jarima"], correct: 1, explanation: "31-modda 3-qism: yaqin qarindoshlar xabar bermaganlik uchun javobgarlikka tortilmaydilar." },
+                { article: 32, chapter: "VII bob", type: "Nazariy", question: "Kodeksning bir moddasi bilan nazarda tutilgan bir necha jinoyatni turli vaqtlarda sodir etish nima?", options: ["Takroriy jinoyat", "Jinoyatlar majmui", "Retsidiv", "Yakka jinoyat"], correct: 0, explanation: "32-modda: bunday qilmish takroriy jinoyat deb topiladi." },
+                { article: 33, chapter: "VII bob", type: "Kazus", question: "Shaxs turli moddalarda nazarda tutilgan ikkita jinoyat sodir etib, birortasi uchun sudlanmagan bo'lsa, bu nima?", options: ["Retsidiv", "Jinoyatlar majmui", "Davomli jinoyat", "Xavfli retsidiv"], correct: 1, explanation: "33-modda: turli moddalar bo'yicha sodir etilgan va sudlanmagan jinoyatlar — jinoyatlar majmui." },
+                { article: 34, chapter: "VII bob", type: "Nazariy", question: "Qasddan jinoyat uchun sudlangan shaxsning qasddan yangi jinoyat sodir etishi nima?", options: ["Retsidiv jinoyat", "Takroriylik", "Majmua", "Ishtirokchilik"], correct: 0, explanation: "34-modda: bu retsidiv jinoyat deb topiladi." },
+                { article: 35, chapter: "VII bob", type: "Nazariy", question: "Qilmishning jinoiyligini istisno qiluvchi holatlar mavjud bo'lganda shaxsga nisbatan nima qo'llaniladi?", options: ["Shartli hukm", "Jinoiy javobgarlik istisno qilinadi", "Jarima", "Qamoq"], correct: 1, explanation: "35-modda: bunday holatlarda qilmish jinoyat hisoblanmaydi va javobgarlik istisno qilinadi." },
+                { article: 36, chapter: "VII bob", type: "Nazariy", question: "Qilmish Kodeksda belgilangan bo'lsa-da, ijtimoiy xavfli bo'lmasa nima deb baholanadi?", options: ["Kam ahamiyatli qilmish (jinoyat emas)", "Uncha og'ir bo'lmagan jinoyat", "Retsidiv", "Suiqasd"], correct: 0, explanation: "36-modda: kam ahamiyatli qilmishlar jinoyat deb topilmaydi." },
+                { article: 37, chapter: "VIII bob", type: "Kazus", question: "Hujumga uchragan shaxs qochish imkoni bo'lsa-da, zaruriy mudofaa chegarasida o'zini himoya qildi. Bu qonuniymi?", options: ["Yo'q", "Ha, qochish imkoni bor-yo'qligidan qat'i nazar himoyalanish mumkin", "Qisman", "Faqat militsiyaga mumkin"], correct: 1, explanation: "37-modda 3-qism: qochish yoki yordam so'rash imkonidan qat'i nazar har bir shaxs zaruriy mudofaa huquqiga ega." },
+                { article: 38, chapter: "VIII bob", type: "Nazariy", question: "Oxirgi zaruratda keltirilgan zarar oldi olingan zarardan qanday bo'lishi kerak?", options: ["Ko'proq", "Teng", "Kamroq", "Farqi yo'q"], correct: 2, explanation: "38-modda: keltirilgan zarar oldi olingan zarardan kamroq bo'lishi shart." },
+                { article: 39, chapter: "VIII bob", type: "Nazariy", question: "Ijtimoiy xavfli qilmish sodir etgan shaxsni ushlash vaqtida zaruriy choralar chegarasidan chiqmay zarar yetkazish qonuniymi?", options: ["Yo'q", "Ha, jinoyat hisoblanmaydi", "Faqat prokuror ruxsati bilan", "Faqat jarima to'lanadi"], correct: 1, explanation: "39-modda: jinoyatchini ushlashda zaruriy choralar chegarasida zarar yetkazish jinoyat emas." },
+                { article: 40, chapter: "VIII bob", type: "Kazus", question: "Xodim jinoiyligi oldindan ayon bo'lgan buyruqni bajarib jinoyat qildi. U javobgarmi?", options: ["Yo'q", "Ha, umumiy asoslarda javobgar", "Faqat rahbar", "Hech kim"], correct: 1, explanation: "40-modda 2-qism: jinoiyligi oldindan ayon buyruqni bajargan shaxs umumiy asoslarda javobgar bo'ladi." },
+                { article: 41, chapter: "VIII bob", type: "Nazariy", question: "Ijtimoiy foydali maqsadga erishish uchun asosli kasb yoki xo'jalik tavakkalchiligi qanday baholanadi?", options: ["Jinoyat hisoblanmaydi", "Ehtiyotsizlik jinoyati", "Og'ir jinoyat", "Ma'muriy huquqbuzarlik"], correct: 0, explanation: "41-modda: asosli kasb yoki xo'jalik tavakkalchiligi jinoyat hisoblanmaydi." },
+                { article: 42, chapter: "IX bob", type: "Nazariy", question: "Jazo qo'llashning asosiy maqsadlari qaysilar?", options: ["Qasos olish", "Axloqan tuzatish va yangi jinoyatlarning oldini olish", "Faqat moliyaviy foyda", "Jazolash orqali qo'rqitish"], correct: 1, explanation: "42-modda: jazo axloqan tuzatish va yangi jinoyatlarning oldini olish maqsadida qo'llaniladi." },
+                { article: 43, chapter: "IX bob", type: "Nazariy", question: "Asosiy jazo bilan birga tayinlanishi mumkin bo'lgan jazo qanday ataladi?", options: ["Qo'shimcha jazo", "Shartli jazo", "Alternativ jazo", "Yengil jazo"], correct: 0, explanation: "43-modda: jazolar asosiy va qo'shimcha jazolarga bo'linadi." },
+                { article: 44, chapter: "IX bob", type: "Nazariy", question: "Kattalar uchun jarima jazosi BHMning qancha miqdorida belgilanadi?", options: ["1 dan 100 gacha", "5 dan 600 gacha", "10 dan 500 gacha", "5 dan 200 gacha"], correct: 1, explanation: "44-modda: jarima BHMning 5 baravaridan 600 baravarigacha belgilanadi." },
+                { article: 45, chapter: "IX bob", type: "Nazariy", question: "Muayyan huquqdan mahrum qilish asosiy jazo sifatida qancha muddatga tayinlanadi?", options: ["6 oydan 3 yilgacha", "1 yildan 5 yilgacha", "2 yildan 7 yilgacha", "1 yildan 10 yilgacha"], correct: 1, explanation: "45-modda: asosiy jazo sifatida 1 yildan 5 yilgacha (qo'shimcha sifatida 1 yildan 3 yilgacha)." },
+                { article: 46, chapter: "IX bob", type: "Kazus", question: "Axloq tuzatish ishlari jazosida mahkum ish haqining necha foizi davlat daromadiga ushlab qolinadi?", options: ["5–15%", "10–30%", "20–40%", "15–50%"], correct: 1, explanation: "46-modda: ish haqining 10 foizidan 30 foizigacha davlat daromadiga ushlab qolinadi." },
+                { article: 47, chapter: "IX bob", type: "Nazariy", question: "Xizmat bo'yicha cheklash jazosi kimlarga nisbatan qo'llaniladi?", options: ["Talabalarga", "Harbiy xizmatchilarga", "Nafaqaxo'rlarga", "Xorijliklarga"], correct: 1, explanation: "47-modda: xizmat bo'yicha cheklash kontrakt bo'yicha harbiy xizmatchilarga qo'llaniladi." },
+                { article: 48, chapter: "IX bob", type: "Nazariy", question: "Ozodlikni cheklash jazosi qancha muddatga tayinlanadi?", options: ["6 oydan 5 yilgacha", "1 yildan 3 yilgacha", "3 oydan 2 yilgacha", "1 yildan 10 yilgacha"], correct: 0, explanation: "48-1-modda (48-m. tizimi): ozodlikni cheklash 6 oydan 5 yilgacha tayinlanadi." },
+                { article: 49, chapter: "IX bob", type: "Nazariy", question: "Intizomiy qismga jo'natish muddati qancha?", options: ["3 oydan 1 yilgacha", "6 oydan 2 yilgacha", "1 yildan 3 yilgacha", "1 oydan 6 oygacha"], correct: 0, explanation: "49-modda: muddatli harbiy xizmatchilarga 3 oydan 1 yilgacha tayinlanadi." },
+                { article: 50, chapter: "IX bob", type: "Nazariy", question: "Ozodlikdan mahrum qilishning eng ko'p muddati (umrboddan tashqari) umumiy qoidaga ko'ra qancha?", options: ["15 yil", "20 yil", "25 yil", "30 yil"], correct: 1, explanation: "50-modda: bir jinoyat uchun 1 oydan 20 yilgacha (jinoyatlar majmuida 25 yilgacha)." },
+                { article: 51, chapter: "IX bob", type: "Kazus", question: "61 yoshli erkakka umrbod ozodlikdan mahrum qilish tayinlash mumkinmi?", options: ["Ha", "Yo'q, 60 yoshdan oshgan erkakka tayinlanmaydi", "Faqat o'ta og'ir jinoyatda", "Faqat Oliy sud ruxsati bilan"], correct: 1, explanation: "51-modda 3-qism: ayolga, 18 yoshga to'lmagan shaxsga va 60 yoshdan oshgan erkakka tayinlanmaydi." },
+                { article: 52, chapter: "IX bob", type: "Nazariy", question: "Harbiy yoki maxsus unvondan mahrum qilish qanday jazo turi?", options: ["Asosiy", "Qo'shimcha", "Shartli", "Intizomiy"], correct: 1, explanation: "52-modda: faqat qo'shimcha jazo sifatida qo'llaniladi." },
+                { article: 53, chapter: "X bob", type: "Nazariy", question: "Jinoyat kodeksining 53-moddasi nimaga oid?", options: ["Jazo tayinlashning umumiy qoidalariga", "O'zini o'zi himoya qilishga", "Jarima to'lashga", "Amnistiyaga"], correct: 0, explanation: "53-modda: oldingi tahrirda jazo tayinlash umumiy qoidalariga oid (hozirda 54-modda bilan tartibga solinadi)." },
+                { article: 54, chapter: "X bob", type: "Nazariy", question: "Sud jazo tayinlashda nimalarni hisobga oladi?", options: ["Faqat jabrlanuvchi fikrini", "Jinoyatning xususiyati, xavflilik darajasi, qilmish sababi va aybdorning shaxsini", "Faqat prokuror talabini", "Modda nomini"], correct: 1, explanation: "54-modda: jazo tayinlashning umumiy asoslari." },
+                { article: 55, chapter: "XI bob", type: "Nazariy", question: "Aybdorning o'z qilmishidan chin ko'ngildan pushaymon bo'lishi qanday holat?", options: ["Jazoni og'irlashtiruvchi", "Jazoni yengillashtiruvchi", "Ahamiyatsiz", "Javobgarlikni kuchaytiruvchi"], correct: 1, explanation: "55-modda: chin ko'ngildan pushaymon bo'lish — yengillashtiruvchi holat." },
+                { article: 56, chapter: "XI bob", type: "Nazariy", question: "56-moddadagi og'irlashtiruvchi holatlar ro'yxati sud uchun qat'iymi?", options: ["Yo'q", "Ha, sud undan tashqari holatni og'irlashtiruvchi deb topolmaydi", "Faqat og'ir jinoyatlarda", "Prokuror xohishiga ko'ra"], correct: 1, explanation: "56-modda 3-qism: og'irlashtiruvchi holatlar ro'yxati qat'iy va kengaytirilmaydi." },
+                { article: 57, chapter: "XI bob", type: "Nazariy", question: "Sud alohida holatlarda sanksiyada nazarda tutilgan eng kam jazodan ham yengilroq jazo tayinlashi mumkinmi?", options: ["Yo'q", "Ha, 57-modda asosida", "Faqat Prezident ruxsati bilan", "Faqat jarima bo'lsa"], correct: 1, explanation: "57-modda: alohida yengillashtiruvchi holatlar bo'lganda yengilroq jazo tayinlashga ruxsat beradi." },
+                { article: 58, chapter: "XI bob", type: "Nazariy", question: "Tamom bo'lmagan jinoyat uchun umrbod ozodlikdan mahrum qilish tayinlash mumkinmi?", options: ["Ha", "Yo'q, mumkin emas", "Faqat retsidivistlarga", "Faqat Oliy sudga"], correct: 1, explanation: "58-modda 3-qism: tayyorgarlik va suiqasd uchun umrbod ozodlikdan mahrum qilish tayinlanmaydi." },
+                { article: 59, chapter: "XI bob", type: "Nazariy", question: "Bir necha jinoyat sodir etganlik uchun jazo tayinlash qaysi moddada belgilangan?", options: ["58-modda", "59-modda", "60-modda", "61-modda"], correct: 1, explanation: "59-modda: jinoyatlar majmui bo'yicha jazo tayinlash." },
+                { article: 60, chapter: "XI bob", type: "Nazariy", question: "Bir necha hukm yuzasidan jazo tayinlash qaysi modda bilan tartibga solinadi?", options: ["59-modda", "60-modda", "61-modda", "62-modda"], correct: 1, explanation: "60-modda: bir necha hukm yuzasidan jazolarni qo'shish tartibi." },
+                { article: 61, chapter: "XI bob", type: "Nazariy", question: "Jazolarni qo'shishda 1 kun ozodlikdan mahrum qilish necha kun axloq tuzatish ishlariga teng?", options: ["1 kun", "2 kun", "3 kun", "4 kun"], correct: 2, explanation: "61-modda: 1 kun ozodlikdan mahrum qilish = 3 kun axloq tuzatish ishlari." },
+                { article: 62, chapter: "XI bob", type: "Nazariy", question: "Hukm chiqarilgunga qadar qamoqda saqlangan 1 kun ozodlikdan mahrum qilishning necha kuniga qo'shib hisoblanadi?", options: ["1 kuniga", "1,5 kuniga", "2 kuniga", "3 kuniga"], correct: 0, explanation: "62-modda: dastlabki qamoqning 1 kuni = 1 kun ozodlikdan mahrum qilish." },
+                { article: 63, chapter: "XI bob", type: "Nazariy", question: "Jazo muddatini hisoblash tartibi (kunlar, oylar, yillar) qaysi moddada belgilangan?", options: ["61-modda", "62-modda", "63-modda", "64-modda"], correct: 2, explanation: "63-modda: jazo muddatini hisoblash qoidalari." },
+                { article: 64, chapter: "XII bob", type: "Nazariy", question: "Ijtimoiy xavfi katta bo'lmagan jinoyat sodir etilgan kundan necha yil o'tsa javobgarlikka tortish muddati o'tadi?", options: ["1 yil", "2 yil", "3 yil", "4 yil"], correct: 1, explanation: "64-modda 1-qism «a» band: ijtimoiy xavfi katta bo'lmagan jinoyat uchun — 2 yil." },
+                { article: 65, chapter: "XII bob", type: "Nazariy", question: "Shaxsning qilmishi ijtimoiy xavfliligini yo'qotgan bo'lsa, sud uni qanday ozod qilishi mumkin?", options: ["Javobgarlikdan ozod qilish", "Jazoni ikki baravar oshirish", "Jarima solish", "Faqat shartli hukm"], correct: 0, explanation: "65-modda: qilmish yoki shaxs ijtimoiy xavfliligini yo'qotganida javobgarlikdan ozod qilish." },
+                { article: 66, chapter: "XII bob", type: "Nazariy", question: "Aybdor o'z qilmishiga amalda pushaymon bo'lib zararni qoplasa, qaysi modda bo'yicha ozod qilinishi mumkin?", options: ["64-modda", "65-modda", "66-modda", "68-modda"], correct: 2, explanation: "66-modda: amalda pushaymon bo'lganligi munosabati bilan javobgarlikdan ozod qilish." },
+                { article: 67, chapter: "XII bob", type: "Nazariy", question: "Jinoyat sodir etganidan keyin ruhiy kasallikka chalingan shaxs qaysi modda bo'yicha ozod qilinadi?", options: ["66-modda", "67-modda", "68-modda", "69-modda"], correct: 1, explanation: "67-modda: kasallik tufayli javobgarlikdan ozod qilish." },
+                { article: 68, chapter: "XII bob", type: "Nazariy", question: "Amnistiya akti asosida javobgarlikdan ozod qilish qaysi moddada belgilangan?", options: ["67-modda", "68-modda", "76-modda", "77-modda"], correct: 1, explanation: "68-modda: amnistiya aktiga asosan javobgarlikdan ozod qilish." },
+                { article: 69, chapter: "XII bob", type: "Nazariy", question: "Hukm ijro etish muddati o'tib ketganligi munosabati bilan jazodan ozod qilish qaysi moddada?", options: ["68-modda", "69-modda", "70-modda", "71-modda"], correct: 1, explanation: "69-modda: hukm ijrosi muddati o'tganligi munosabati bilan jazodan ozod qilish." },
+                { article: 70, chapter: "XIII bob", type: "Nazariy", question: "Shaxs yoki qilmish ijtimoiy xavfliligini yo'qotganligi munosabati bilan jazodan ozod qilish qaysi modda?", options: ["69-modda", "70-modda", "71-modda", "72-modda"], correct: 1, explanation: "70-modda: ijtimoiy xavflilik yo'qolganda jazodan ozod qilish." },
+                { article: 71, chapter: "XIII bob", type: "Nazariy", question: "Aybdor o'z qilmishiga amalda pushaymon bo'lganligi munosabati bilan jazodan ozod qilish qaysi moddada?", options: ["70-modda", "71-modda", "72-modda", "73-modda"], correct: 1, explanation: "71-modda: amalda pushaymon bo'lganlik munosabati bilan jazodan ozod qilish." },
+                { article: 72, chapter: "XIII bob", type: "Nazariy", question: "Shartli hukmda sinov muddati qancha belgilanadi?", options: ["6 oydan 2 yilgacha", "1 yildan 3 yilgacha", "1 yildan 5 yilgacha", "2 yildan 5 yilgacha"], correct: 1, explanation: "72-modda: sinov muddati 1 yildan 3 yilgacha belgilanadi." },
+                { article: 73, chapter: "XIII bob", type: "Kazus", question: "Og'ir jinoyat uchun mahkum SHIO qo'llanishi uchun jazoning kamida qancha qismini o'tagan bo'lishi kerak?", options: ["Uchdan birini", "Yarmini", "Uchdan ikkisini", "To'rtdan uchini"], correct: 2, explanation: "73-modda 3-qism «b» band: og'ir jinoyat uchun kamida uchdan ikki qismini o'tagan bo'lishi kerak." },
+                { article: 74, chapter: "XIII bob", type: "Nazariy", question: "Jazoni yengilrog'i bilan almashtirish qaysi moddada belgilangan?", options: ["73-modda", "74-modda", "75-modda", "76-modda"], correct: 1, explanation: "74-modda: jazoni yengilrog'i bilan almashtirish tartibi." },
+                { article: 75, chapter: "XIII bob", type: "Nazariy", question: "Kasalligi yoki mehnat qobiliyatini yo'qotganligi tufayli jazodan ozod qilish qaysi modda?", options: ["74-modda", "75-modda", "76-modda", "77-modda"], correct: 1, explanation: "75-modda: kasallik tufayli jazodan ozod qilish." },
+                { article: 76, chapter: "XIII bob", type: "Nazariy", question: "Amnistiya akti yoki afv etish asosida jazodan ozod qilish qaysi moddada belgilangan?", options: ["74-modda", "75-modda", "76-modda", "78-modda"], correct: 2, explanation: "76-modda: amnistiya va afv etish asosida jazodan ozod qilish." },
+                { article: 77, chapter: "XIV bob", type: "Nazariy", question: "Sudlanganlik qachon vujudga keladi?", options: ["Tergov boshlanganda", "Ayblov hukmi qonuniy kuchga kirgan kundan", "Gumon qilinganda", "Qamoqqa olinganda"], correct: 1, explanation: "77-modda: ayblov hukmi qonuniy kuchga kirgan kundan sudlanganlik vujudga keladi." },
+                { article: 78, chapter: "XIV bob", type: "Nazariy", question: "Jarima jazosi ijro etilgan kundan qancha vaqt o'tgach sudlanganlik tugallanadi?", options: ["6 oy", "1 yil", "2 yil", "3 yil"], correct: 1, explanation: "78-modda «v» band: jarima ijro etilgan kundan 1 yil o'tgach sudlanganlik tugallanadi." },
+                { article: 79, chapter: "XIV bob", type: "Nazariy", question: "Sudlanganlik muddati o'tmasdan mahkum benuqson xulq-atvor ko'rsatsa sud nima qilishi mumkin?", options: ["Muddatidan ilgari olib tashlash", "Muddatini uzaytirish", "Qayta sudlash", "Jarima solish"], correct: 0, explanation: "79-modda: sudlanganlikni muddatidan ilgari olib tashlash mumkin." },
+                { article: 80, chapter: "XV bob", type: "Nazariy", question: "Tugallangan yoki olib tashlangan sudlanganlik qanday huquqiy oqibatga ega?", options: ["O'z ahamiyatini yo'qotadi (sudlanmagan hisoblanadi)", "Umrbod saqlanadi", "Faqat ishga kirishda to'sqinlik qiladi", "Jazoni og'irlashtiradi"], correct: 0, explanation: "80-modda: tugallangan yoki olib tashlangan sudlanganlik barcha huquqiy oqibatlarni bekor qiladi." },
+                { article: 81, chapter: "XV bob", type: "Nazariy", question: "18 yoshga to'lmasdan jinoyat sodir etgan shaxslarga qo'shimcha jazo tayinlash mumkinmi?", options: ["Ha", "Yo'q, mumkin emas", "Faqat og'ir jinoyatda", "Faqat jarima"], correct: 1, explanation: "81-modda 2-qism: voyaga yetmaganlarga qo'shimcha jazolar tayinlanmaydi." },
+                { article: 82, chapter: "XV bob", type: "Kazus", question: "Voyaga yetmagan shaxsga jarima BHMning qancha oralig'ida tayinlanadi?", options: ["1 dan 10 gacha", "2 dan 20 gacha", "5 dan 50 gacha", "5 dan 100 gacha"], correct: 1, explanation: "82-modda: voyaga yetmaganlarga jarima BHMning 2 baravaridan 20 baravarigacha tayinlanadi." },
+                { article: 83, chapter: "XV bob", type: "Nazariy", question: "Voyaga yetmaganlarga axloq tuzatish ishlari qancha muddatga tayinlanadi?", options: ["1 oydan 1 yilgacha", "6 oydan 2 yilgacha", "1 yildan 3 yilgacha", "3 oydan 2 yilgacha"], correct: 0, explanation: "83-modda: mehnatga layoqatli voyaga yetmaganlarga 1 oydan 1 yilgacha tayinlanadi." },
+                { article: 84, chapter: "XV bob", type: "Nazariy", question: "Voyaga yetmaganlarga ozodlikni cheklash qancha muddatga tayinlanadi?", options: ["6 oydan 2 yilgacha", "6 oydan 3 yilgacha", "1 yildan 5 yilgacha", "3 oydan 1 yilgacha"], correct: 0, explanation: "84-1-modda (84-m. tizimi): voyaga yetmaganlarga 6 oydan 2 yilgacha tayinlanadi." },
+                { article: 85, chapter: "XV bob", type: "Nazariy", question: "13–16 yoshdagi voyaga yetmaganlarga bir jinoyat uchun ozodlikdan mahrum qilishning eng ko'p muddati qancha?", options: ["5 yil", "7 yil", "10 yil", "15 yil"], correct: 1, explanation: "85-modda: 13–16 yoshdagilarga ko'pi bilan 7 yil (16–18 yoshdagilarga 10 yil)." },
+                { article: 86, chapter: "XV bob", type: "Nazariy", question: "Voyaga yetmaganlarga jazo tayinlashda sud yana nimalarni hisobga olishi shart?", options: ["Faqat maktab baholarini", "Turmush va tarbiya sharoitlari, rivojlanish darajasi va kattalar ta'sirini", "Faqat ota-ona daromadini", "Sinfdoshlari fikrini"], correct: 1, explanation: "86-modda: yosh xususiyati, turmush va tarbiya sharoitlari hisobga olinadi." },
+                { article: 87, chapter: "XVI bob", type: "Nazariy", question: "Voyaga yetmaganga nisbatan majburlov choralarini qo'llash orqali ozod qilish asoslari qaysi moddada?", options: ["86-modda", "87-modda", "88-modda", "89-modda"], correct: 1, explanation: "87-modda: voyaga yetmaganlarni javobgarlik yoki jazodan ozod qilish asoslari." },
+                { article: 88, chapter: "XVI bob", type: "Nazariy", question: "Jabrlanuvchidan uzr so'rash majburiyati nima hisoblanadi?", options: ["Asosiy jazo", "Majburlov chorasi", "Qo'shimcha jazo", "Sudlanganlik"], correct: 1, explanation: "88-modda: uzr so'rash voyaga yetmaganga qo'llaniladigan majburlov chorasidir." },
+                { article: 89, chapter: "XVI bob", type: "Nazariy", question: "Voyaga yetmaganlarni muddatidan ilgari shartli ozod qilish (SHIO) qaysi moddada belgilangan?", options: ["88-modda", "89-modda", "90-modda", "91-modda"], correct: 1, explanation: "89-modda: voyaga yetmaganlar uchun yengillashtirilgan SHIO shartlari." },
+                { article: 90, chapter: "XVI bob", type: "Nazariy", question: "Voyaga yetmaganlar uchun qisqartirilgan sudlanganlik muddatlari qaysi moddada?", options: ["89-modda", "90-modda", "91-modda", "92-modda"], correct: 1, explanation: "90-modda: voyaga yetmaganlar uchun qisqartirilgan sudlanganlik muddatlari." },
+                { article: 91, chapter: "XVII bob", type: "Nazariy", question: "Tibbiy yo'sindagi majburlov choralari qanday maqsadda qo'llaniladi?", options: ["Qasos olish", "Davolash va yangi ijtimoiy xavfli qilmishlarning oldini olish", "Jarima undirish", "Jazolash"], correct: 1, explanation: "91-modda: bunday choralar davolash va yangi qilmishlarning oldini olish uchun qo'llaniladi." },
+                { article: 92, chapter: "XVII bob", type: "Nazariy", question: "Ruhiy kasalligi tufayli aqli noraso deb topilgan shaxslarga nima tayinlanadi?", options: ["Ozodlikdan mahrum qilish", "Tibbiy yo'sindagi majburlov choralari", "Jarima", "Axloq tuzatish ishlari"], correct: 1, explanation: "92-modda: aqli noraso shaxslarga tibbiy yo'sindagi majburlov choralari qo'llaniladi." },
+                { article: 93, chapter: "XVII bob", type: "Nazariy", question: "Majburiy ambulator davolash nima?", options: ["Jazo turi", "Tibbiy yo'sindagi majburlov chorasi turi", "Intizomiy chora", "Ma'muriy jarima"], correct: 1, explanation: "93-modda: tibbiy yo'sindagi majburlov choralarining turlari." },
+                { article: 94, chapter: "XVII bob", type: "Nazariy", question: "Kuchaytirilgan kuzatuvli ruhiy kasalliklar shifoxonasida saqlash kimlarga qo'llaniladi?", options: ["O'ziga va jamiyatga alohida xavf tug'diruvchi ruhiy kasallarga", "Barcha mahkumlarga", "Jarima to'lamaganlarga", "Voyaga yetmaganlarga"], correct: 0, explanation: "94-modda: alohida xavf tug'diruvchi shaxslarga kuchaytirilgan kuzatuvli davolash qo'llaniladi." },
+                { article: 95, chapter: "XVII bob", type: "Nazariy", question: "Tibbiy yo'sindagi majburlov choralarini uzaytirish, o'zgartirish yoki bekor qilishni kim hal qiladi?", options: ["Shifokor yakka o'zi", "Sud", "Prokuror", "IIB boshlig'i"], correct: 1, explanation: "95-modda: bu masalalarni tibbiy komissiya xulosasi asosida sud hal qiladi." },
+                { article: 96, chapter: "XVIII bob", type: "Nazariy", question: "Alkogolizm, giyohvandlik yoki zaharvandlikka yo'liqqan shaxslarga jazo bilan birga majburiy davolanish tayinlanishi qaysi moddada?", options: ["94-modda", "95-modda", "96-modda", "90-modda"], correct: 2, explanation: "96-modda: jazo tayinlash bilan birga majburiy davolanish tayinlanishi mumkin." }
+            ];
+
+            // =========================================================
+            // 2. SAFE STORAGE HELPERS
+            // =========================================================
+            var STORE_STATUS = "jk96_status_v2";
+            var STORE_THEME = "jk96_theme_v2";
+            var STORE_NAME = "jk96_name_v2";
+
+            function readStorage(key, fallback) {
+                try {
+                    var v = window.localStorage.getItem(key);
+                    return v !== null ? v : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function writeStorage(key, val) {
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {
+                    // ignore storage errors in sandboxed iframes
+                }
+            }
+
+            function loadStatus() {
+                try {
+                    var raw = readStorage(STORE_STATUS, "{}");
+                    var parsed = JSON.parse(raw);
+                    return (parsed && typeof parsed === "object") ? parsed : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            // =========================================================
+            // 3. APP STATE
+            // =========================================================
+            var state = {
+                status: loadStatus(),
+                selectedCount: "20",
+                timerEnabled: true,
+                shuffleEnabled: true,
+                quiz: [],
+                index: 0,
+                score: 0,
+                wrongArticles: [],
+                answered: false,
+                timerId: null,
+                timeLeft: 30,
+                startTime: 0,
+                elapsedSec: 0
+            };
+
+            // =========================================================
+            // 4. DOM HELPERS
+            // =========================================================
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function showScreen(id) {
+                var ids = ["startScreen", "mapScreen", "quizScreen", "resultScreen"];
+                for (var i = 0; i < ids.length; i++) {
+                    var el = $(ids[i]);
+                    if (!el) continue;
+                    if (ids[i] === id) {
+                        el.classList.remove("hidden");
+                    } else {
+                        el.classList.add("hidden");
+                    }
+                }
+                window.scrollTo(0, 0);
+            }
+
+            function showToast(message) {
+                var toast = $("toast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("show");
+                window.setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 2500);
+            }
+
+            function shuffleArray(arr) {
+                var copy = arr.slice();
+                for (var i = copy.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = tmp;
+                }
+                return copy;
+            }
+
+            function stopTimer() {
+                if (state.timerId !== null) {
+                    window.clearInterval(state.timerId);
+                    state.timerId = null;
+                }
+            }
+
+            function formatTime(sec) {
+                var m = Math.floor(sec / 60);
+                var s = sec % 60;
+                return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+            }
+
+            // =========================================================
+            // 5. THEME
+            // =========================================================
+            function applyTheme(theme) {
+                var html = document.documentElement;
+                html.setAttribute("data-theme", theme);
+                var sun = $("sunIcon");
+                var moon = $("moonIcon");
+                if (theme === "light") {
+                    if (sun) sun.classList.add("hidden");
+                    if (moon) moon.classList.remove("hidden");
+                } else {
+                    if (sun) sun.classList.remove("hidden");
+                    if (moon) moon.classList.add("hidden");
+                }
+            }
+
+            function toggleTheme() {
+                var cur = document.documentElement.getAttribute("data-theme") || "dark";
+                var next = cur === "dark" ? "light" : "dark";
+                applyTheme(next);
+                writeStorage(STORE_THEME, next);
+            }
+
+            // =========================================================
+            // 6. START SCREEN STATS & FILTERS
+            // =========================================================
+            function getFilteredPool() {
+                var val = $("rangeSelect") ? $("rangeSelect").value : "all";
+                if (val === "all") return QUESTIONS.slice();
+                if (val === "mistakes") {
+                    return QUESTIONS.filter(function (q) {
+                        return state.status[q.article] === "wrong";
+                    });
+                }
+                var parts = val.split("-");
+                var min = Number(parts[0]);
+                var max = Number(parts[1]);
+                return QUESTIONS.filter(function (q) {
+                    return q.article >= min && q.article <= max;
+                });
+            }
+
+            function refreshStartStats() {
+                var mastered = 0;
+                var wrong = 0;
+                for (var i = 1; i <= 96; i++) {
+                    if (state.status[i] === "correct") mastered++;
+                    else if (state.status[i] === "wrong") wrong++;
+                }
+                $("heroMasteredNum").textContent = mastered + "/96";
+                $("heroProgressFill").style.width = Math.round((mastered / 96) * 100) + "%";
+
+                var sel = $("rangeSelect");
+                if (sel) {
+                    var mistakesOpt = sel.querySelector('option[value="mistakes"]');
+                    if (mistakesOpt) {
+                        mistakesOpt.textContent = "Faqat xatolarim (" + wrong + ")";
+                    }
+                }
+                var pool = getFilteredPool();
+                $("availableText").textContent = "Mavjud: " + pool.length + " ta";
+            }
+
+            function setCount(val) {
+                state.selectedCount = String(val);
+                var buttons = document.querySelectorAll("#countGrid .count-btn");
+                for (var i = 0; i < buttons.length; i++) {
+                    var b = buttons[i];
+                    if (b.getAttribute("data-count") === state.selectedCount) {
+                        b.classList.add("active");
+                    } else {
+                        b.classList.remove("active");
+                    }
+                }
+            }
+
+            function toggleSwitch(id, prop) {
+                state[prop] = !state[prop];
+                var el = $(id);
+                if (!el) return;
+                if (state[prop]) {
+                    el.classList.add("on");
+                    el.setAttribute("aria-checked", "true");
+                } else {
+                    el.classList.remove("on");
+                    el.setAttribute("aria-checked", "false");
+                }
+            }
+
+            // =========================================================
+            // 7. PROGRESS MAP (1–96)
+            // =========================================================
+            function openMap() {
+                stopTimer();
+                var grid = $("articleGrid");
+                grid.innerHTML = "";
+                var c = 0, w = 0, e = 0;
+
+                for (var i = 1; i <= 96; i++) {
+                    (function (artNum) {
+                        var st = state.status[artNum];
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "art-tile";
+                        btn.textContent = String(artNum);
+                        if (st === "correct") {
+                            btn.classList.add("correct");
+                            c++;
+                        } else if (st === "wrong") {
+                            btn.classList.add("wrong");
+                            w++;
+                        } else {
+                            e++;
+                        }
+                        btn.addEventListener("click", function () {
+                            startSingleArticle(artNum);
+                        });
+                        grid.appendChild(btn);
+                    })(i);
+                }
+
+                $("mapCorrectCount").textContent = String(c);
+                $("mapWrongCount").textContent = String(w);
+                $("mapEmptyCount").textContent = String(e);
+                showScreen("mapScreen");
+            }
+
+            function startSingleArticle(artNum) {
+                var found = null;
+                for (var i = 0; i < QUESTIONS.length; i++) {
+                    if (QUESTIONS[i].article === artNum) {
+                        found = QUESTIONS[i];
+                        break;
+                    }
+                }
+                if (found) beginQuiz([found]);
+            }
+
+            // =========================================================
+            // 8. QUIZ ENGINE
+            // =========================================================
+            function startQuizFromSettings() {
+                var pool = getFilteredPool();
+                if (pool.length === 0) {
+                    showToast("Bu bo'limda hozircha savol yo'q");
+                    return;
+                }
+                if (state.shuffleEnabled) {
+                    pool = shuffleArray(pool);
+                }
+                if (state.selectedCount !== "all") {
+                    var limit = Math.min(Number(state.selectedCount), pool.length);
+                    pool = pool.slice(0, limit);
+                }
+                beginQuiz(pool);
+            }
+
+            function beginQuiz(pool) {
+                state.quiz = pool.map(function (q) {
+                    var mapped = q.options.map(function (text, idx) {
+                        return { text: text, isCorrect: idx === q.correct };
+                    });
+                    var shuffledOpts = shuffleArray(mapped);
+                    var correctIdx = 0;
+                    for (var i = 0; i < shuffledOpts.length; i++) {
+                        if (shuffledOpts[i].isCorrect) correctIdx = i;
+                    }
+                    return {
+                        article: q.article,
+                        chapter: q.chapter,
+                        type: q.type,
+                        question: q.question,
+                        explanation: q.explanation,
+                        options: shuffledOpts,
+                        correctIndex: correctIdx
+                    };
+                });
+                state.index = 0;
+                state.score = 0;
+                state.wrongArticles = [];
+                state.startTime = Date.now();
+                showScreen("quizScreen");
+                renderQuestion();
+            }
+
+            function renderQuestion() {
+                stopTimer();
+                state.answered = false;
+                var q = state.quiz[state.index];
+                var total = state.quiz.length;
+
+                $("questionCounter").textContent = (state.index + 1) + " / " + total;
+                $("articleBadge").textContent = q.article + "-modda • " + q.chapter + " • " + q.type;
+                $("questionChapter").textContent = q.chapter + " • " + q.article + "-modda";
+                $("questionText").textContent = q.question;
+                $("quizProgressFill").style.width = Math.round(((state.index + 1) / total) * 100) + "%";
+
+                var optBox = $("optionsContainer");
+                optBox.innerHTML = "";
+                var letters = ["A", "B", "C", "D"];
+
+                for (var i = 0; i < q.options.length; i++) {
+                    (function (idx) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "option-btn";
+
+                        var letter = document.createElement("span");
+                        letter.className = "opt-letter";
+                        letter.textContent = letters[idx];
+
+                        var label = document.createElement("span");
+                        label.textContent = q.options[idx].text;
+
+                        btn.appendChild(letter);
+                        btn.appendChild(label);
+                        btn.addEventListener("click", function () {
+                            selectAnswer(idx);
+                        });
+                        optBox.appendChild(btn);
+                    })(i);
+                }
+
+                $("explanationBox").classList.add("hidden");
+                $("nextQuestionBtn").classList.add("hidden");
+
+                var timerBadge = $("timerBadge");
+                if (state.timerEnabled) {
+                    timerBadge.classList.remove("hidden", "urgent");
+                    state.timeLeft = 30;
+                    $("timerText").textContent = "30s";
+                    state.timerId = window.setInterval(function () {
+                        state.timeLeft--;
+                        $("timerText").textContent = state.timeLeft + "s";
+                        if (state.timeLeft <= 7) timerBadge.classList.add("urgent");
+                        if (state.timeLeft <= 0) {
+                            stopTimer();
+                            selectAnswer(-1);
+                        }
+                    }, 1000);
+                } else {
+                    timerBadge.classList.add("hidden");
+                }
+            }
+
+            function selectAnswer(selectedIdx) {
+                if (state.answered) return;
+                state.answered = true;
+                stopTimer();
+
+                var q = state.quiz[state.index];
+                var isCorrect = selectedIdx === q.correctIndex;
+
+                if (isCorrect) {
+                    state.score++;
+                    state.status[q.article] = "correct";
+                } else {
+                    state.status[q.article] = "wrong";
+                    if (state.wrongArticles.indexOf(q.article) === -1) {
+                        state.wrongArticles.push(q.article);
+                    }
+                }
+                writeStorage(STORE_STATUS, JSON.stringify(state.status));
+
+                var btns = $("optionsContainer").querySelectorAll(".option-btn");
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].disabled = true;
+                    if (i === q.correctIndex) {
+                        btns[i].classList.add("correct");
+                    } else if (i === selectedIdx) {
+                        btns[i].classList.add("wrong");
+                    } else {
+                        btns[i].classList.add("dimmed");
+                    }
+                }
+
+                var expBox = $("explanationBox");
+                expBox.classList.remove("hidden", "correct", "wrong");
+                expBox.classList.add(isCorrect ? "correct" : "wrong");
+                $("expIcon").textContent = isCorrect ? "✓" : "✕";
+                $("expTitle").textContent = isCorrect
+                    ? "To'g'ri javob!"
+                    : (selectedIdx === -1 ? "Vaqt tugadi!" : "Noto'g'ri javob");
+                $("expText").textContent = q.explanation;
+
+                var nextBtn = $("nextQuestionBtn");
+                nextBtn.textContent = (state.index + 1 === state.quiz.length)
+                    ? "Natijani ko'rish"
+                    : "Keyingi savol";
+                nextBtn.classList.remove("hidden");
+            }
+
+            function goNextQuestion() {
+                if (state.index + 1 < state.quiz.length) {
+                    state.index++;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            // =========================================================
+            // 9. RESULTS & SHARE
+            // =========================================================
+            function showResults() {
+                stopTimer();
+                state.elapsedSec = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+                var total = state.quiz.length;
+                var pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+                var name = ($("studentNameInput").value || "").trim() || "Foydalanuvchi";
+
+                $("resPercent").textContent = pct + "%";
+                $("resCorrect").textContent = String(state.score);
+                $("resWrong").textContent = String(total - state.score);
+                $("resName").textContent = "Talaba: " + name;
+                $("resTime").textContent = "Vaqt: " + formatTime(state.elapsedSec);
+
+                $("resultEmoji").textContent = pct >= 85 ? "🏆" : (pct >= 60 ? "👏" : "📚");
+                $("resultTitle").textContent = pct >= 85 ? "A'lo natija!" : (pct >= 60 ? "Yaxshi natija!" : "Qayta takrorlang");
+                $("resultSubtitle").textContent = total + " ta savoldan " + state.score + " tasiga to'g'ri javob berdingiz.";
+
+                var retryBtn = $("retryWrongBtn");
+                if (state.wrongArticles.length > 0) {
+                    retryBtn.classList.remove("hidden");
+                } else {
+                    retryBtn.classList.add("hidden");
+                }
+
+                showScreen("resultScreen");
+            }
+
+            function buildReportText() {
+                var name = ($("studentNameInput").value || "").trim() || "Foydalanuvchi";
+                var total = state.quiz.length;
+                var pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+                var now = new Date();
+                var dateStr = now.toLocaleDateString() + " " + now.toTimeString().slice(0, 5);
+                var wrongSorted = state.wrongArticles.slice().sort(function (a, b) { return a - b; });
+                var wrongText = wrongSorted.length > 0
+                    ? wrongSorted.map(function (n) { return n + "-m"; }).join(", ")
+                    : "Yo'q!";
+
+                return [
+                    "📊 JK Umumiy qism (1–96-moddalar) testi natijasi",
+                    "👤 Talaba: " + name,
+                    "🎯 Natija: " + state.score + "/" + total + " (" + pct + "%)",
+                    "📅 Sana: " + dateStr,
+                    "⏱ Sarflangan vaqt: " + formatTime(state.elapsedSec),
+                    "❌ Xato qilingan moddalar: " + wrongText
+                ].join("\n");
+            }
+
+            function fallbackCopy(text) {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                var ok = false;
+                try {
+                    ok = document.execCommand("copy");
+                } catch (e) {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
+            function copyReport() {
+                var text = buildReportText();
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    try {
+                        navigator.clipboard.writeText(text).then(function () {
+                            showToast("Nusxalandi! Telegramga yuborishingiz mumkin");
+                        }).catch(function () {
+                            fallbackCopy(text);
+                            showToast("Nusxalandi! Telegramga yuborishingiz mumkin");
+                        });
+                        return;
+                    } catch (e) {
+                        // fall through
+                    }
+                }
+                var ok = fallbackCopy(text);
+                showToast(ok ? "Nusxalandi! Telegramga yuborishingiz mumkin" : "Nusxalab bo'lmadi");
+            }
+
+            function shareReport() {
+                var text = buildReportText();
+                if (navigator.share && typeof navigator.share === "function") {
+                    try {
+                        navigator.share({
+                            title: "JK Umumiy qism (1–96-moddalar)",
+                            text: text
+                        }).catch(function () {
+                            copyReport();
+                        });
+                        return;
+                    } catch (e) {
+                        // fall through
+                    }
+                }
+                copyReport();
+            }
+
+            function goHome() {
+                stopTimer();
+                refreshStartStats();
+                showScreen("startScreen");
+            }
+
+            // =========================================================
+            // 10. INITIALIZATION & EVENT BINDING
+            // =========================================================
+            function init() {
+                applyTheme(readStorage(STORE_THEME, "dark"));
+
+                var savedName = readStorage(STORE_NAME, "");
+                $("studentNameInput").value = savedName;
+                $("studentNameInput").addEventListener("input", function (e) {
+                    writeStorage(STORE_NAME, e.target.value);
+                });
+
+                $("brandHomeBtn").addEventListener("click", goHome);
+                $("themeToggleBtn").addEventListener("click", toggleTheme);
+                $("rangeSelect").addEventListener("change", refreshStartStats);
+
+                var countBtns = document.querySelectorAll("#countGrid .count-btn");
+                for (var i = 0; i < countBtns.length; i++) {
+                    (function (btn) {
+                        btn.addEventListener("click", function () {
+                            setCount(btn.getAttribute("data-count"));
+                        });
+                    })(countBtns[i]);
+                }
+
+                $("timerSwitch").addEventListener("click", function () {
+                    toggleSwitch("timerSwitch", "timerEnabled");
+                });
+                $("shuffleSwitch").addEventListener("click", function () {
+                    toggleSwitch("shuffleSwitch", "shuffleEnabled");
+                });
+
+                $("startQuizBtn").addEventListener("click", startQuizFromSettings);
+                $("openMapBtn").addEventListener("click", openMap);
+                $("closeMapBtn").addEventListener("click", goHome);
+                $("quizHomeBtn").addEventListener("click", goHome);
+                $("nextQuestionBtn").addEventListener("click", goNextQuestion);
+
+                $("copyResultBtn").addEventListener("click", copyReport);
+                $("shareResultBtn").addEventListener("click", shareReport);
+                $("retryWrongBtn").addEventListener("click", function () {
+                    var pool = QUESTIONS.filter(function (q) {
+                        return state.wrongArticles.indexOf(q.article) !== -1;
+                    });
+                    if (pool.length > 0) beginQuiz(pool);
+                });
+                $("resultHomeBtn").addEventListener("click", goHome);
+
+                refreshStartStats();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
